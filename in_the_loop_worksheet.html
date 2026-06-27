@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>In the Loop — English Expressions</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap');
+
+:root{
+  --paper:#F1F3EE;
+  --card:#FFFFFF;
+  --ink:#222B26;
+  --muted:#5C6A62;
+  --teal:#2F6F62;
+  --amber:#C9893D;
+  --coral:#C65B45;
+  --line:#D9D5C7;
+}
+
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Inter',sans-serif;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+.kr{font-family:'Noto Sans KR',sans-serif;}
+
+.page{
+  max-width:780px;
+  margin:0 auto;
+  padding:48px 28px 80px;
+}
+
+/* ---------- Header ---------- */
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;
+  letter-spacing:.12em;
+  color:var(--muted);
+  margin:0 0 10px;
+}
+h1{
+  font-family:'Fraunces',serif;
+  font-weight:700;
+  font-size:46px;
+  line-height:1.05;
+  margin:0 0 18px;
+}
+.loop-wrap{
+  position:relative;
+  display:inline-block;
+  padding:0 6px;
+}
+.loop-wrap .ring{
+  position:absolute;
+  left:-14px; right:-14px; top:-16px; bottom:-12px;
+  width:calc(100% + 28px);
+  height:calc(100% + 28px);
+  z-index:0;
+  pointer-events:none;
+}
+.loop-wrap .ring path{
+  fill:none;
+  stroke:var(--coral);
+  stroke-width:4.5;
+  stroke-linecap:round;
+}
+.loop-wrap span{position:relative; z-index:1;}
+
+.pattern{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:14px;
+  color:var(--teal);
+  background:#E7EEEA;
+  display:inline-block;
+  padding:8px 14px;
+  border-radius:8px;
+  margin:0;
+}
+.pattern b{color:var(--coral);}
+
+.source-line{
+  font-size:13px;
+  color:var(--muted);
+  font-style:italic;
+  margin:28px 0 18px;
+}
+
+/* ---------- Divider ---------- */
+.divider{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin:38px 0;
+}
+.divider::before, .divider::after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:var(--line);
+}
+.divider svg{width:22px; height:22px; stroke:var(--teal); fill:none; stroke-width:2.4;}
+
+/* ---------- Reading card ---------- */
+.reading-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:34px 36px;
+  box-shadow:0 1px 0 var(--line);
+}
+.reading-card h2{
+  font-family:'Fraunces',serif;
+  font-weight:600;
+  font-size:25px;
+  margin:0 0 18px;
+}
+.reading-card p{
+  font-size:16px;
+  margin:0 0 16px;
+}
+.reading-card p:last-child{margin-bottom:0;}
+.hl{
+  color:var(--teal);
+  font-weight:700;
+  background:#E7EEEA;
+  padding:1px 5px;
+  border-radius:5px;
+}
+
+/* ---------- Questions ---------- */
+.questions h3, .activity h3, .vocab-lists h3, .expression-box h3{
+  font-family:'Fraunces',serif;
+  font-weight:600;
+  font-size:21px;
+  margin:0 0 14px;
+}
+.questions ol{margin:0; padding-left:22px;}
+.questions li{margin-bottom:8px; font-size:16px;}
+
+/* ---------- Expression box ---------- */
+.expression-box{
+  background:#EFE7DA;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:30px 34px;
+}
+.expression-box h3{display:flex; align-items:center; gap:10px;}
+.expression-box h3 svg{width:24px;height:24px;stroke:var(--coral);fill:none;stroke-width:2.4;}
+.expression-box dl{margin:0;}
+.expression-box dt{
+  font-family:'IBM Plex Mono',monospace;
+  font-weight:500;
+  font-size:14.5px;
+  color:var(--ink);
+  margin-top:18px;
+}
+.expression-box dt:first-of-type{margin-top:0;}
+.expression-box dd{
+  margin:6px 0 0;
+  font-size:15px;
+}
+.expression-box dd .kr{color:var(--teal); font-weight:600;}
+.expression-box .note{
+  margin-top:18px;
+  padding-top:14px;
+  border-top:1px dashed var(--line);
+  font-size:14px;
+  color:var(--muted);
+}
+
+/* ---------- Activity ---------- */
+.exercise{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:18px 22px;
+  margin-bottom:14px;
+}
+.exercise .kr-line{font-size:15.5px; margin:0 0 8px; color:var(--ink);}
+.blank-sentence{
+  font-size:16px;
+  margin:0 0 8px;
+}
+.blank-sentence .b{
+  display:inline-block;
+  border-bottom:2px solid var(--amber);
+  min-width:62px;
+  margin:0 2px;
+}
+details{margin-top:6px;}
+summary{
+  cursor:pointer;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12.5px;
+  color:var(--teal);
+  letter-spacing:.04em;
+  width:fit-content;
+}
+details[open] summary{color:var(--coral);}
+details p{
+  margin:8px 0 0;
+  font-size:15px;
+  background:#EFE7DA;
+  padding:10px 14px;
+  border-radius:8px;
+}
+
+.activity h4{
+  font-family:'Inter',sans-serif;
+  font-size:14px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin:30px 0 12px;
+}
+
+/* ---------- Vocab chip lists ---------- */
+.columns{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px;
+}
+.col h4{
+  font-family:'Fraunces',serif;
+  font-size:16px;
+  font-weight:600;
+  margin:0 0 12px;
+  color:var(--teal);
+}
+.chips{
+  list-style:none;
+  margin:0; padding:0;
+  display:grid;
+  gap:8px;
+}
+.chips li{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:9px 13px 9px 30px;
+  position:relative;
+  font-size:14.5px;
+  display:flex;
+  flex-direction:column;
+}
+.chips li::before{
+  content:"";
+  position:absolute;
+  left:11px; top:14px;
+  width:9px;height:9px;
+  border:2px solid var(--coral);
+  border-radius:50%;
+}
+.chips .en{font-weight:600;}
+.chips .kr{font-size:12.5px; color:var(--muted); margin-top:1px;}
+
+footer{
+  margin-top:50px;
+  text-align:center;
+  font-size:12.5px;
+  color:var(--muted);
+}
+
+@media (max-width:560px){
+  h1{font-size:34px;}
+  .reading-card{padding:24px 22px;}
+  .expression-box{padding:24px 22px;}
+  .columns{grid-template-columns:1fr;}
+}
+
+@media print{
+  body{background:#fff;}
+  .reading-card, .expression-box, .exercise, .chips li{box-shadow:none;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <p class="eyebrow">TOPIC · ENGLISH EXPRESSIONS</p>
+    <h1>Stay <span class="loop-wrap"><svg class="ring" viewBox="0 0 320 90"><path d="M18,46 C16,12 78,4 162,5 C252,6 304,16 300,44 C296,73 244,83 161,81 C68,79 20,80 18,46 Z"/></svg><span>in the loop</span></h1>
+    <p class="pattern">keep (somebody) <b>in the loop</b> (on/about + A)</p>
+  </header>
+
+  <p class="source-line">Inspired by CNN Business reporting on a Five Eyes intelligence warning about AI and cybersecurity (June 2026) — text rewritten for English learners.</p>
+
+  <article class="reading-card">
+    <h2>Why Tech Leaders Want Everyone <span class="hl">in the Loop</span> on AI Risks</h2>
+    <p>Artificial intelligence is advancing so quickly that even cybersecurity experts are struggling to keep up. According to a joint warning from intelligence agencies in the United States, the United Kingdom, Canada, Australia, and New Zealand, AI systems capable of launching large-scale cyberattacks could appear within months rather than years. The alliance urged governments and company leaders to strengthen their digital defenses immediately, warning that the pace of AI development is outrunning the world's ability to prepare for it.</p>
+    <p>One of the biggest challenges, experts say, is that government agencies and private companies are not always <span class="hl">in the loop</span> about threats discovered by their partners. When one country's intelligence service identifies a dangerous new AI capability, that information needs to reach allied nations and major corporations quickly. If agencies fail to <span class="hl">keep each other in the loop</span>, a threat that is already known in one country could still catch another country completely by surprise.</p>
+    <p>The same problem exists inside individual companies. Security researchers and business leaders recently signed an open letter asking governments to create a clear, transparent process for handling AI risk. Right now, there is no single, consistent set of rules for AI safety in the United States, and some worry that without a shared framework, smaller companies could be left <span class="hl">out of the loop</span> entirely, unaware of vulnerabilities that larger, better-resourced firms already know about.</p>
+    <p>Businesses are also being told to <span class="hl">keep their own employees in the loop</span>. IT and security teams cannot fix problems they don't know about, so companies are encouraging staff to report anything unusual right away. Executives say that building a culture where everyone, from interns to senior leaders, <span class="hl">stays in the loop</span> on emerging risks is now just as important as installing the latest security software.</p>
+    <p>Experts agree that no single government or company can solve this problem alone. Staying in the loop, sharing information quickly, and working together across borders may be the only way to keep pace with a technology that is evolving faster than anyone expected.</p>
+  </article>
+
+  <section class="questions">
+    <h3>Comprehension Questions</h3>
+    <ol>
+      <li>Why is it dangerous if intelligence agencies are not in the loop about AI threats discovered by other countries?</li>
+      <li>How are companies trying to keep their own employees in the loop about cybersecurity risks?</li>
+    </ol>
+  </section>
+
+  <div class="divider"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg></div>
+
+  <section class="expression-box">
+    <h3><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg>in the loop</h3>
+    <dl>
+      <dt>keep somebody in the loop (on/about + A)</dt>
+      <dd>to make sure someone keeps receiving information about something — <span class="kr">~에게 (계속) 소식·정보를 알려주다</span></dd>
+
+      <dt>be / stay in the loop (on/about + A)</dt>
+      <dd>to be included in communication about something; to keep yourself informed — <span class="kr">계속 정보를 알고 있다, (소식에서) 빠지지 않다</span></dd>
+
+      <dt>out of the loop <span style="color:var(--muted);font-weight:400;">(opposite)</span></dt>
+      <dd>not informed about something — <span class="kr">소식·정보에서 제외되다, 모르고 있다</span></dd>
+    </dl>
+    <p class="note">Note: "the loop" is the circle of people who get information first. Being "in" it means you're included — being "out" of it means no one told you.</p>
+  </section>
+
+  <section class="activity">
+    <h3>Translating Activity</h3>
+
+    <div class="exercise">
+      <p class="kr-line kr">회사는 직원들에게 최신 AI 위험에 대해 계속 알려주고 싶어 한다.</p>
+      <p class="blank-sentence">The company <span class="b"></span> to <span class="b"></span> employees <span class="b"></span> the loop on the latest AI risks.</p>
+      <details><summary>SHOW ANSWER</summary><p>wants / keep / in → <em>"The company wants to keep employees in the loop on the latest AI risks."</em></p></details>
+    </div>
+
+    <div class="exercise">
+      <p class="kr-line kr">우리는 프로젝트 변경 사항에 대해 계속 소식을 알고 싶다.</p>
+      <p class="blank-sentence">We <span class="b"></span> to stay <span class="b"></span> the <span class="b"></span> on project changes.</p>
+      <details><summary>SHOW ANSWER</summary><p>want / in / loop → <em>"We want to stay in the loop on project changes."</em></p></details>
+    </div>
+
+    <h4>Translate into English</h4>
+
+    <div class="exercise">
+      <p class="kr-line kr">은행은 고객들에게 새로운 보안 정책에 대해 계속 알려주고 싶어 한다.</p>
+      <details><summary>SHOW EXAMPLE ANSWER</summary><p><em>"The bank wants to keep customers in the loop about the new security policy."</em></p></details>
+    </div>
+
+    <div class="exercise">
+      <p class="kr-line kr">우리 팀은 항상 회의 내용에 대한 소식을 알고 있어야 한다.</p>
+      <details><summary>SHOW EXAMPLE ANSWER</summary><p><em>"Our team always needs to stay in the loop on meeting updates."</em></p></details>
+    </div>
+
+    <div class="exercise">
+      <p class="kr-line kr">그는 그 결정에 대해 전혀 모르고 있었다.</p>
+      <details><summary>SHOW EXAMPLE ANSWER</summary><p><em>"He was completely out of the loop about the decision."</em></p></details>
+    </div>
+  </section>
+
+  <div class="divider"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg></div>
+
+  <section class="vocab-lists">
+    <h3>Who & What Do You Keep in the Loop?</h3>
+    <div class="columns">
+      <div class="col">
+        <h4>Who do you keep in the loop?</h4>
+        <ul class="chips">
+          <li><span class="en">my team</span><span class="kr">우리 팀</span></li>
+          <li><span class="en">my manager</span><span class="kr">매니저</span></li>
+          <li><span class="en">my boss</span><span class="kr">상사</span></li>
+          <li><span class="en">my coworkers</span><span class="kr">동료들</span></li>
+          <li><span class="en">my clients</span><span class="kr">고객들</span></li>
+          <li><span class="en">my family</span><span class="kr">가족</span></li>
+          <li><span class="en">my classmates</span><span class="kr">반 친구들</span></li>
+          <li><span class="en">my friends</span><span class="kr">친구들</span></li>
+          <li><span class="en">our group chat</span><span class="kr">우리 단체 채팅방</span></li>
+          <li><span class="en">my partner</span><span class="kr">배우자 / 애인</span></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h4>What do you stay in the loop on?</h4>
+        <ul class="chips">
+          <li><span class="en">company news</span><span class="kr">회사 소식</span></li>
+          <li><span class="en">project updates</span><span class="kr">프로젝트 진행 상황</span></li>
+          <li><span class="en">team decisions</span><span class="kr">팀의 결정 사항</span></li>
+          <li><span class="en">schedule changes</span><span class="kr">일정 변경</span></li>
+          <li><span class="en">the news</span><span class="kr">뉴스</span></li>
+          <li><span class="en">current events</span><span class="kr">시사</span></li>
+          <li><span class="en">what's happening at work</span><span class="kr">직장에서 일어나는 일</span></li>
+          <li><span class="en">gossip</span><span class="kr">소문 / 뒷이야기</span></li>
+          <li><span class="en">group chat messages</span><span class="kr">단체 채팅 메시지</span></li>
+          <li><span class="en">family plans</span><span class="kr">가족 계획</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>Made for English expression practice · "in the loop"</footer>
+
+</div>
+</body>
+</html>
